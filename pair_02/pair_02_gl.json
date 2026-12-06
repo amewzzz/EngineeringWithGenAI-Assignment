@@ -1,0 +1,21 @@
+{
+    "pair_id": "bhandari-pair2",
+    "domain": "Clinical Nutrition",
+    "paper_a": {
+        "title": "Effectiveness of Early Time-Restricted Eating for Weight Loss, Fat Loss, and Cardiometabolic Health in Adults With Obesity: A Randomized Clinical Trial",
+        "authors": "H. Jamshed, F. L. Steger, D. R. Bryan, J. S. Richman, A. H. Warriner, C. J. Hanick, C. K. Martin, S.-J. Salvy, C. M. Peterson",
+        "year": 2022,
+        "doi_or_url": "https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2794819"
+    },
+    "paper_b": {
+        "title": "Effects of Time-Restricted Eating on Weight Loss and Other Metabolic Parameters in Women and Men With Overweight and Obesity: The TREAT Randomized Clinical Trial",
+        "authors": "D. A. Lowe, N. Wu, L. Rohdin-Bibby, A. H. Moore, N. Kelly, Y. E. Liu, E. Philip, E. Vittinghoff, S. B. Heymsfield, J. E. Olgin, J. A. Shepherd, E. J. Weiss",
+        "year": 2020,
+        "doi_or_url": "https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2771095"
+    },
+    "conflicting_claim": "Eating within an 8-hour daily window leads to more weight loss than eating over a longer window or 3 regular meals a day",
+    "conflict_type": "definition_scope_mismatch",
+    "evidence_a": "Abstract (Results); Key Points; Results, 'Weight Loss and Body Composition'; Table 2 (Weight, kg row); Figure 3A; Importance; Discussion (paragraph 2)",
+    "evidence_b": "Abstract (Results, Conclusions); Key Points; Results, 'Weight'; Table 2; Figure 2B-C; Discussion (paragraph 3)",
+    "explanation": "Paper A found that the 8-hour group lost about 2.3 kg more than the control group, while Paper B found no real difference in weight loss between the 8-hour group and the 3-meals group. Both papers test an 8-hour eating window, but under different conditions. In Paper A, people ate early in the day (7 AM to 3 PM) and both groups were also told to cut calories. In Paper B, people ate later (12 PM to 8 PM) and nobody got any calorie advice. So the conflict may depend on when the eating window is and whether it is combined with a diet."
+}
