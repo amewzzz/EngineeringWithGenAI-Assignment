@@ -1,6 +1,6 @@
 # Engineering with Generative AI — Assignments
 
-Coursework for the *Engineering with Generative AI* course (RPTU, M.Sc., second semester).
+Coursework for the *Engineering with Generative AI* course.
 Each assignment lives in its own folder and has its own README with setup and run instructions.
 
 | Folder | Topic |
