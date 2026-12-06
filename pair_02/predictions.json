@@ -1,0 +1,24 @@
+{
+  "pair_id": "pair_02",
+  "model": "gemma-4-31b-it",
+  "evaluated_at": "2026-12-06T16:39:39+00:00",
+  "temperature": 0.0,
+  "prompt_files": {
+    "prompt_1": "prompt2_1.md",
+    "prompt_2": "prompt2_2.md"
+  },
+  "prompt_1": {
+    "conflicting_claim": "Whether time-restricted eating (TRE) is more effective for weight loss than eating over a longer daily window.",
+    "conflict_type": "methodological_disagreement",
+    "explanation": "Paper A found TRE to be more effective for weight loss because it was combined with energy restriction (ER) and used an early-day eating window. In contrast, Paper B found no significant difference between TRE and consistent meal timing because TRE was performed in the absence of other interventions (ad libitum) and used a later eating window. These differences in caloric control and timing protocols likely account for the divergent conclusions."
+  },
+  "prompt_2": {
+    "conflicting_claim": "Whether time-restricted eating (TRE) is more effective for weight loss than eating over a longer daily window.",
+    "conflict_type": "methodological_disagreement",
+    "explanation": "Paper A found that early TRE was more effective for weight loss than a 12-hour window when both groups received energy restriction (ER) counseling. In contrast, Paper B found no significant difference in weight loss between TRE and consistent meal timing in the absence of other interventions. The disagreement stems from the inclusion of calorie-restriction counseling in Paper A, which was not present in Paper B."
+  },
+  "raw_responses": {
+    "prompt_1": "{\n  \"conflicting_claim\": \"Whether time-restricted eating (TRE) is more effective for weight loss than eating over a longer daily window.\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper A found TRE to be more effective for weight loss because it was combined with energy restriction (ER) and used an early-day eating window. In contrast, Paper B found no significant difference between TRE and consistent meal timing because TRE was performed in the absence of other interventions (ad libitum) and used a later eating window. These differences in caloric control and timing protocols likely account for the divergent conclusions.\"\n}",
+    "prompt_2": "```json\n{\n  \"conflicting_claim\": \"Whether time-restricted eating (TRE) is more effective for weight loss than eating over a longer daily window.\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper A found that early TRE was more effective for weight loss than a 12-hour window when both groups received energy restriction (ER) counseling. In contrast, Paper B found no significant difference in weight loss between TRE and consistent meal timing in the absence of other interventions. The disagreement stems from the inclusion of calorie-restriction counseling in Paper A, which was not present in Paper B.\"\n}\n```"
+  }
+}

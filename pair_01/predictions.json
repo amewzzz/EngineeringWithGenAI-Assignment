@@ -1,0 +1,24 @@
+{
+  "pair_id": "pair_01",
+  "model": "gemma-4-31b-it",
+  "evaluated_at": "2026-12-06T16:39:34+00:00",
+  "temperature": 0.0,
+  "prompt_files": {
+    "prompt_1": "prompt1_1.md",
+    "prompt_2": "prompt1_2.md"
+  },
+  "prompt_1": {
+    "conflicting_claim": "Whether unconditional cash transfers lead to a decrease in labor market participation and employment.",
+    "conflict_type": "contradictory_results",
+    "explanation": "Paper A finds that unconditional transfers caused a statistically significant decrease in labor market participation and a reduction in hours worked. In contrast, Paper B reports no significant difference in employment between the treatment and control groups, noting a trend toward employment growth in the treatment group. These opposing findings may be influenced by differences in transfer amounts, sample sizes, and attrition rates."
+  },
+  "prompt_2": {
+    "conflicting_claim": "Whether unconditional cash transfers lead to a decrease in labor market participation and hours worked.",
+    "conflict_type": "methodological_disagreement",
+    "explanation": "Paper A reports a statistically significant decrease in employment and work hours, whereas Paper B finds no significant difference in labor supply between the treatment and control groups. This discrepancy is likely driven by differences in transfer amounts ($1,000 vs $500), sample sizes, and Paper B's specific coding of employment to include caregivers. Additionally, Paper B experienced high attrition rates (35-55%) and pandemic-related disruptions that Paper A did not report."
+  },
+  "raw_responses": {
+    "prompt_1": "{ \n \"conflicting_claim\": \"Whether unconditional cash transfers lead to a decrease in labor market participation and employment.\",\n  \"conflict_type\": \"contradictory_results\",\n  \"explanation\": \"Paper A finds that unconditional transfers caused a statistically significant decrease in labor market participation and a reduction in hours worked. In contrast, Paper B reports no significant difference in employment between the treatment and control groups, noting a trend toward employment growth in the treatment group. These opposing findings may be influenced by differences in transfer amounts, sample sizes, and attrition rates.\"\n}",
+    "prompt_2": "{\n  \"conflicting_claim\": \"Whether unconditional cash transfers lead to a decrease in labor market participation and hours worked.\",\n  \"conflict_type\": \"methodological_disagreement\",\n  \"explanation\": \"Paper A reports a statistically significant decrease in employment and work hours, whereas Paper B finds no significant difference in labor supply between the treatment and control groups. This discrepancy is likely driven by differences in transfer amounts ($1,000 vs $500), sample sizes, and Paper B's specific coding of employment to include caregivers. Additionally, Paper B experienced high attrition rates (35-55%) and pandemic-related disruptions that Paper A did not report.\"\n}"
+  }
+}

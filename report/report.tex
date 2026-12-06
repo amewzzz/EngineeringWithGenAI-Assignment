@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.8cm,top=1.5cm,bottom=1.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[compact]{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{amssymb}
+
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\itshape}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\intextsep}{6pt}\setlength{\textfloatsep}{6pt}\setlength{\abovecaptionskip}{2pt}
+
+\newcommand{\ct}[1]{\texttt{\small #1}}           % conflict-type label
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}       % remove before submission
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Assignment 1: Detecting Scientific Conflicts with Prompting}\\[2pt]
+Engineering with Generative AI, Winter Semester 2026/27\\[1pt]
+Aarogya Bhandari \,\textperiodcentered\, Matriculation no.\ \todo{ID} \,\textperiodcentered\, Repository: \todo{Git URL}
+\end{center}
+
+\section{Paper Pairs and Gold Labels}
+
+The pairs come from three fields of personal interest. For Pair~1, Gemini Deep Research searched for experimental evidence on how people respond to unconditional income; for Pair~2, Gemini suggested intermittent fasting and weight loss, and a Deep Research query identified the two trials; for Pair~3, an exploratory search on whether alcohol is harmful yielded one paper reporting a protective association and one reporting increased risk.
+A pair was retained only if both papers address the same empirical question, disagree on a clearly stated finding and are openly available in full text.
+
+\begin{itemize}
+\item \textbf{Pair~1.} \emph{A:} Vivalt et al.\ (2024), \emph{The Employment Effects of a Guaranteed Income: Experimental Evidence from Two U.S.\ States}; randomised trial, \$1{,}000/month for three years.
+\emph{B:} West \& Castro (2023), \emph{Impact of Guaranteed Income on Health, Finances, and Agency: Findings from the Stockton Randomized Controlled Trial}; randomised trial, \$500/month for two years.
+\item \textbf{Pair~2.} \emph{A:} Jamshed et al.\ (2022), \emph{Effectiveness of Early Time-Restricted Eating for Weight Loss, Fat Loss, and Cardiometabolic Health in Adults With Obesity}; eating from 7:00 to 15:00 combined with calorie restriction.
+\emph{B:} Lowe et al.\ (2020), \emph{Effects of Time-Restricted Eating on Weight Loss and Other Metabolic Parameters in Women and Men With Overweight and Obesity (TREAT)}; eating from 12:00 to 20:00 without calorie advice.
+\item \textbf{Pair~3.} \emph{A:} Ronksley et al.\ (2011), \emph{Association of Alcohol Consumption with Selected Cardiovascular Disease Outcomes}; a meta-analysis of 84 cohort studies.
+\emph{B:} Biddinger et al.\ (2022), \emph{Association of Habitual Alcohol Intake With Risk of Cardiovascular Disease}; UK Biobank, genetic (Mendelian randomisation) analysis.
+\end{itemize}
+
+\begin{table}[h]
+\centering\small
+\caption{Domains and gold conflict types.}\label{tab:pairs}
+\vspace{2pt}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Pair & Domain & Gold conflict type\\
+\midrule
+1 & Labour economics & \ct{methodological\_disagreement} (MD)\\
+2 & Clinical nutrition & \ct{definition\_scope\_mismatch} (DS)\\
+3 & Cardiology & \ct{methodological\_disagreement} (MD)\\
+\bottomrule
+\end{tabular}
+\vspace{-6pt}
+\end{table}
+
+\textbf{Why each pair is a meaningful disagreement.}
+\begin{itemize}
+\item \textbf{Pair~1:} A finds that the payments reduced employment by 4.2 percentage points; B finds no effect and presents this as evidence against work-disincentive concerns. B's null result is weak, however (small sample, heavy dropout, self-reported employment).
+\item \textbf{Pair~2:} Both test an eight-hour eating window, yet A finds 2.3\,kg additional weight loss and B finds no difference. The trials differ in window timing and calorie restriction, and both papers name timing as a possible reason.
+\item \textbf{Pair~3:} A reports about 25\% lower coronary risk among drinkers and argues that this is causal; B shows that the benefit weakens considerably after lifestyle adjustment and that genetic evidence links all levels of intake to higher risk.
+\end{itemize}
+
+\textbf{Gold labels.} After all labels were checked against the full texts, Pair~1 was revised from contradictory results (CR) to MD, because Paper~B's null result proved to be weak evidence; as this happened after the first model run, it is reported explicitly.
+
+\section{Experimental Setup and Prompting Strategies}
+
+The script \texttt{run\_inference.py} sends each prompt to the \texttt{gemma-4-31b-it} model and saves the parsed JSON answer to \texttt{pair\_XX/\allowbreak predictions.json}; configuration details are given in the repository's README. Both strategies received exactly the same paper text, so they differ only in their instructions. For Pairs~2 and~3, this text consisted of the two abstracts. For Pair~1, the abstracts were supplemented with short excerpts from the main text (on response rates, employment results, how employment was coded, participant dropout and the discussion), because Paper~B's abstract does not report any employment result.
+
+\textbf{Strategy~1 (direct zero-shot instruction).} The prompt assigns a research-assistant role, defines the three outputs and the six categories, and asks the model to use only the given text, not to presume a contradiction, to consider differences in methods, data and definitions, to acknowledge missing information and to return JSON only, with a two- to four-sentence explanation.
+
+\textbf{Strategy~2 (structured comparison).} The same taxonomy and constraints are combined with a five-step procedure: (1)~extract each paper's research question and core claim; (2)~compare methods, samples, setups, definitions and assumptions; (3)~compare the direction and magnitude of findings, replication and recency; (4)~diagnose the conflict, distinguishing genuine contradiction from differing conditions; (5)~give a final assessment. The comparison is performed internally and only JSON is returned. Full prompts are in the repository (\texttt{pair\_XX/prompt*\_1.md}, \texttt{prompt*\_2.md}).
+
+\section{Results}
+
+\begin{table}[h]
+\centering\small
+\caption{Outputs versus gold labels (S1: direct, S2: structured; explanation scored 1--5 against the reference).}\label{tab:results}
+\vspace{2pt}
+\begin{tabular}{@{}ccccccl@{}}
+\toprule
+Pair & Strategy & Predicted & Gold & Type correct & Claim correct & Explanation (score, note)\\
+\midrule
+1 & S1 & CR & MD & \texttimes & \checkmark & 3 \;-- causes named only generically\\
+1 & S2 & MD & MD & \checkmark & \checkmark & 3 \;-- misreads retention as attrition\\
+\addlinespace
+2 & S1 & MD & DS & \texttimes & \checkmark & 3 \;-- overstates causation\\
+2 & S2 & MD & DS & \texttimes & \checkmark & 3 \;-- omits window timing\\
+\addlinespace
+3 & S1 & MD & MD & \checkmark & \checkmark & 4 \;-- close to the reference\\
+3 & S2 & MD & MD & \checkmark & \checkmark & 4 \;-- close to the reference\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Total} \quad S1 \,/\, S2} & 1/3 \,/\, 2/3 & 3/3 \,/\, 3/3 & mean 3.3 \,/\, 3.3\\
+\bottomrule
+\end{tabular}
+\vspace{-6pt}
+\end{table}
+
+\begin{itemize}
+\item All six answers were valid JSON, and the disputed claim was identified in every case.
+\item S2 scored higher on type accuracy but chose MD for every pair; its methods-comparison step appears to push the model towards methodological explanations.
+\item Explanations were fluent but rarely quantitative, and stated causes more confidently than the texts allow. A repeated run gave identical types; two of six explanations were worded differently.
+\end{itemize}
+
+\section{Failure Analysis}
+
+\textbf{Failure 1: category confusion (Pair~2, both strategies; predicted MD, gold DS).}
+\begin{itemize}
+\item The trials differ in \emph{what} was tested (window timing, calorie restriction), not in \emph{how} it was measured.
+\item The task definitions overlap (``experimental setups'' versus ``experimental conditions''), neither prompt gives a rule to separate them, and S2's methods step reinforces the methodological reading. A decision rule separating intervention or population differences from design differences would likely fix this.
+\end{itemize}
+
+\textbf{Failure 2: numerical misreading (Pair~1, S2).}
+\begin{itemize}
+\item The model reports ``high attrition rates (35--55\%)'', but the source states that \emph{retention} was about 35\% (control) and 55\% (treatment).
+\item The error recurred in both runs, so it is systematic rather than random. A related error appears in Pair~2 (S1): the model presents a difference between the studies as the proven cause of Paper~A's result, although both arms of Paper~A received calorie restriction.
+\end{itemize}
+
+\section{Can a Conflict Be Identified from Abstracts Alone?}
+
+Only partially. For Pairs~2 and~3 the abstracts revealed the disputed claim but not \emph{why} the papers disagree: the key reasons (window timing; Paper~A's causal argument and confounding analyses) appear only in the main text. For Pair~1, Paper~B's abstract reports no employment result, so the conflict required full-text excerpts, which were selected with knowledge of the gold label. A retrieval-augmented system (Assignment~2) would need to find such passages automatically.
+
+\section{Limitations and Use of AI Tools}
+
+With three pairs, one model, one annotator and overlapping categories, type accuracy should be interpreted with caution.
+Gemini (Google), including Deep Research, was used to find candidate papers for Pairs~1 and~2. Claude (Anthropic) wrote \texttt{run\_inference.py} (run by the author), cross-checked the gold labels against the full-text PDFs, and assisted in evaluating the outputs and drafting this report. All final judgements and scores are the author's own.
+
+\end{document}
