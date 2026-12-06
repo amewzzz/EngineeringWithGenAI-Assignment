@@ -1,3 +1,8 @@
+# Only track assignment folders
+/*
+!/.gitignore
+!/Assignment*/
+
 .env
 repomix-output.md
 .venv/
