@@ -56,6 +56,19 @@ Variables already set in your shell take precedence over values in `.env`.
 
 > **Never commit `.env`.** It contains your API key.
 
+### Model and hyperparameters
+
+| Setting       | Value              | Where it's set                         |
+|---------------|--------------------|----------------------------------------|
+| Model         | `gemma-4-31b-it`   | `MODEL` in `.env`                      |
+| Temperature   | `0.0`              | `TEMPERATURE` in `run_inference.py`    |
+| Other sampling parameters | provider defaults | not set by the script        |
+
+Temperature is fixed at `0.0` (greedy decoding), so the model gives the same answer for the
+same prompt and runs can be reproduced. To try another value, edit the `TEMPERATURE` constant
+near the top of `run_inference.py`. Each `predictions.json` records the temperature it was
+produced with.
+
 ## 2. Install and run
 
 Run every command below from inside the `Assignment1/` folder. Pick **one** of the two options.
