@@ -1,0 +1,21 @@
+{
+    "pair_id": "bhandari-pair3",
+    "domain": "Cardiology",
+    "paper_a": {
+        "title": "Association of alcohol consumption with selected cardiovascular disease outcomes: a systematic review and meta-analysis",
+        "authors": "Paul E. Ronksley, Susan E. Brien, Barbara J. Turner, Kenneth J. Mukamal, William A. Ghali",
+        "year": 2011,
+        "doi_or_url": "https://www.bmj.com/content/bmj/342/bmj.d671.full.pdf"
+    },
+    "paper_b": {
+        "title": "Association of Habitual Alcohol Intake With Risk of Cardiovascular Disease",
+        "authors": "Kiran J. Biddinger, Connor A. Emdin, Mary E. Haas, Minxian Wang, George Hindy, Patrick T. Ellinor, Sekar Kathiresan, Amit V. Khera, Krishna G. Aragam",
+        "year": 2022,
+        "doi_or_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8956974/"
+    },
+    "conflicting_claim": "Light-to-moderate alcohol consumption lowers the risk of cardiovascular disease.",
+    "conflict_type": "methodological_disagreement",
+    "evidence_a": "Abstract (Results, Conclusions); Results, 'Primary analyses' and 'Analyses of dose response'; Table 2; Figures 2-4; Results, 'Sensitivity analyses'; Discussion (causation paragraph)",
+    "evidence_b": "Abstract (Results, Conclusions); Results, 'Observational Associations With Cardiovascular Diseases and Lifestyle Factors' and Figure 1; 'Traditional MR' and Table 2; 'Evaluating Association Shapes' and Figure 2; Discussion",
+    "explanation": "Paper A combined 84 long-term tracking studies and found that drinkers had about 25% lower risk of heart disease than non-drinkers. Paper B saw the same pattern at first, but it became much weaker after adjusting for lifestyle factors like smoking, BMI and exercise, because light and moderate drinkers lived healthier lives than non-drinkers. Paper B's genetic analysis also suggested that any amount of alcohol raises the risk of high blood pressure and heart disease. The papers disagree mainly because of their methods: Paper A relies on observational data that can be skewed by lifestyle, while Paper B uses genetic data that is meant to avoid this."
+}

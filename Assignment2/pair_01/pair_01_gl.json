@@ -1,0 +1,21 @@
+{
+    "pair_id": "bhandari-pair1",
+    "domain": "Labor Economics",
+    "paper_a": {
+        "title": "The Employment Effects of a Guaranteed Income: Experimental Evidence from Two U.S. States",
+        "authors": "Eva Vivalt, Elizabeth Rhodes, Alexander W. Bartik, David E. Broockman, Patrick Krause, Sarah Miller",
+        "year": 2024,
+        "doi_or_url": "https://www.nber.org/system/files/working_papers/w32719/w32719.pdf"
+    },
+    "paper_b": {
+        "title": "Impact of Guaranteed Income on Health, Finances, and Agency: Findings from the Stockton Randomized Controlled Trial",
+        "authors": "Stacia West, Amy Castro",
+        "year": 2023,
+        "doi_or_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10160253/pdf/11524_2023_Article_723.pdf"
+    },
+    "conflicting_claim": "Giving low-income U.S. adults a recurring unconditional cash payment reduces their employment.",
+    "conflict_type": "methodological_disagreement",
+    "evidence_a": "Abstract; Section V.A and footnote 19; Table III (rows 5–8, 11); Table IV (rows 1, 4); Appendix Figure B.9",
+    "evidence_b": "Methods (employment coding paragraph); Results ('Secondary outcomes' paragraph); Table 8; Discussion (paragraph 2)",
+    "explanation": "Paper A finds that giving people $1,000 a month for three years made them work less: about 4 fewer people out of every 100 had a job, and people worked about 1.3–1.5 fewer hours a week. Paper B finds that giving people $500 a month for two years made no clear difference to whether they had a job, and its authors take this as a sign that free cash does not make people stop working. But Paper B's study was too small to notice a change as small as the one Paper A found: only about 110 people were left in its job analysis after many dropped out, people reported their own jobs (which Paper A shows hides part of the drop compared with government records), and stay-at-home parents and caregivers were counted as having a job. The two studies also looked at different people (ages 21–40 in Texas and Illinois vs. older adults in Stockton, California) and different times (mostly after COVID vs. the start of the pandemic)."
+}

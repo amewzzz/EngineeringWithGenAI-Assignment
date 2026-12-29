@@ -4,6 +4,7 @@
 !/Assignment*/
 
 .env
+report/
 repomix-output.md
 .venv/
 __pycache__/

@@ -6,6 +6,7 @@ Each assignment lives in its own folder and has its own README with setup and ru
 | Folder | Topic |
 |--------|-------|
 | [`Assignment1/`](Assignment1/) | Scientific conflict detection: prompting an LLM to find conflicting claims between paper pairs |
+| [`Assignment2/`](Assignment2/) | Grounding conflict detection with RAG: full-text PDF retrieval, inline citations, and per-paper query generation |
 
 ## Repository notes
 

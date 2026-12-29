@@ -1,0 +1,23 @@
+# Secrets & virtual environment
+.env
+.venv/
+
+# macOS & Python cache
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# Reproducible outputs & local reference PDF
+data/chroma_db/
+data/parsed/
+report/
+Assignment_2_RAG.pdf
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
